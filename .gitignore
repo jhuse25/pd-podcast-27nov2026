@@ -1,0 +1,7 @@
+/*
+!/.gitignore
+!/index.html
+!/slides.html
+!/assets/
+/assets/*
+!/assets/logo.png
