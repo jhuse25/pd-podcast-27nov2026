@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía del hilo - Una sola historia (Podcast Ep. 2)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche-alta:#14121C;--noche:#08080F;--noche-baja:#030308;
+  --oro:#D4AF37;--oro-claro:#F0C050;--marfil:#F0EDE6;--gris:#9A9590;--linea:rgba(212,175,55,.28);
+  --p-llave:#7FA3C0;--p-67:#D4AF37;--p-23:#E09A3E;--p-47:#F0EDE6;--p-50:#9CB592;--p-8:#6CC5B8;--p-40:#B7A6D6;
+  --sA:#6CC58A;--sB:#D4AF37;--sC:#C9A27A;--sX:#E06B5F;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Inter,system-ui,sans-serif;color:var(--marfil);line-height:1.5;
+  background:linear-gradient(180deg,var(--noche-alta),var(--noche) 40%,var(--noche-baja)) fixed}
+a{color:var(--oro-claro)}
+h1,h2,h3{font-family:Cinzel,serif;letter-spacing:.02em}
+.top{position:sticky;top:0;z-index:20;background:rgba(8,8,15,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea)}
+.top-in{max-width:1400px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-family:Cinzel,serif;font-weight:900;color:var(--oro-claro);font-size:18px;white-space:nowrap}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{font-size:13px;text-decoration:none;color:var(--marfil);padding:5px 10px;border:1px solid var(--linea);border-radius:999px}
+.nav a:hover{border-color:var(--oro)}
+.tools{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tools input{background:#14121C;border:1px solid var(--linea);color:var(--marfil);padding:6px 10px;border-radius:6px;font:inherit;font-size:13px;width:170px}
+.fbtn{font:inherit;font-size:12px;font-weight:600;cursor:pointer;background:transparent;color:var(--marfil);border:1px solid var(--linea);border-radius:6px;padding:5px 9px}
+.fbtn.on{background:var(--oro);color:#111;border-color:var(--oro)}
+main{max-width:1400px;margin:0 auto;padding:28px 20px 80px}
+.hero{padding:18px 0 26px;border-bottom:1px solid var(--linea);margin-bottom:26px}
+.hero h1{font-size:clamp(30px,4vw,48px);font-weight:900;background:linear-gradient(180deg,#FFF3D6,var(--oro-claro) 60%,var(--oro));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--gris);max-width:900px;margin-top:6px}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--oro)}
+section{margin:38px 0}
+.sec-h{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--linea);padding-bottom:8px;margin-bottom:14px}
+.sec-h .num{font-family:Cinzel,serif;font-size:40px;font-weight:900;color:var(--oro);line-height:1}
+.sec-h h2{font-size:24px}
+.sec-h .min{margin-left:auto;font-size:13px;color:var(--gris);white-space:nowrap}
+.purpose{color:var(--marfil);opacity:.9;margin-bottom:10px;max-width:1000px}
+.trans{border-left:3px solid var(--oro);background:rgba(212,175,55,.07);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0 16px;font-size:15px}
+.trans b{color:var(--oro-claro);font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+.card{background:rgba(20,18,28,.88);border:1px solid var(--linea);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:9px}
+.card.hide{display:none}
+.c-head{display:flex;gap:10px;align-items:flex-start}
+.c-head h3{font-family:Inter,sans-serif;font-size:17px;font-weight:700;color:#FFF3D6;line-height:1.25}
+.c-head .ref{font-size:12px;color:var(--gris);margin-top:2px}
+.badge{margin-left:auto;font-size:11px;font-weight:700;border-radius:5px;padding:3px 7px;white-space:nowrap;color:#111}
+.b-A{background:var(--sA)}.b-B{background:var(--sB)}.b-C{background:var(--sC)}.b-X{background:var(--sX)}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;border:1px solid currentColor}
+.k-llave{color:var(--p-llave)}.k-67{color:var(--p-67)}.k-23{color:var(--p-23)}.k-47{color:var(--p-47)}.k-50{color:var(--p-50)}.k-8{color:var(--p-8)}.k-40{color:var(--p-40)}
+.row{font-size:14.5px}
+.row .lbl{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:1px}
+.l-d{color:var(--oro-claro)}.l-v{color:#BFD3E6}.l-c{color:var(--sA)}.l-o{color:var(--sX)}
+.verse{font-family:Georgia,serif;font-style:italic;color:#E7E2D6;border-left:2px solid rgba(191,211,230,.45);padding-left:10px}
+.verse cite{font-style:normal;font-family:Inter,sans-serif;font-size:12px;color:var(--gris)}
+.row.o{background:rgba(224,107,95,.07);border-radius:6px;padding:7px 9px}
+.panel{background:rgba(20,18,28,.88);border:1px solid var(--linea);border-radius:10px;padding:16px 18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chain{display:flex;flex-direction:column;gap:0}
+.step{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start;padding:10px 0}
+.step .n{width:30px;height:30px;border-radius:50%;border:1px solid var(--oro);display:grid;place-items:center;font-weight:700;color:var(--oro-claro);font-size:14px}
+.step p{font-size:15px}.step small{display:block;color:var(--gris);font-size:13px}
+.arrow{margin-left:14px;color:var(--oro);font-size:14px;line-height:1}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.leg{border:1px solid var(--linea);border-radius:8px;padding:10px 12px;font-size:14px}
+.leg b{display:block;font-size:14px}
+.solid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.solid div{border-radius:8px;padding:10px 12px;font-size:13.5px;background:rgba(255,255,255,.03);border:1px solid var(--linea)}
+.solid .badge{margin:0 0 6px 0;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{color:var(--oro);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.escaleta li{margin:6px 0 6px 18px;font-size:15px}
+.escaleta li b{color:var(--oro-claro)}
+.red{border:1px solid rgba(224,107,95,.6);background:rgba(224,107,95,.08)}
+.red h3{color:#F3A59C}
+.red li{margin:7px 0 7px 18px;font-size:14.5px}
+.qa dt{font-weight:700;color:#FFF3D6;margin-top:12px}
+.qa dd{margin:3px 0 0 0;font-size:14.5px;color:#E7E2D6}
+.timeline{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:8px}
+.timeline div{border:1px solid var(--linea);border-radius:6px;padding:8px 6px;text-align:center;font-size:12px}
+.timeline div b{display:block;font-family:Cinzel,serif;color:var(--oro-claro);font-size:15px}
+.timeline .d7{border-color:var(--oro);background:rgba(212,175,55,.1)}
+.timeline .d8{border-color:var(--p-8);background:rgba(108,197,184,.1)}
+.foot{color:var(--gris);font-size:13px;border-top:1px solid var(--linea);padding-top:14px;margin-top:40px}
+@media (max-width:900px){.two,.solid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(4,1fr)}.tools{margin-left:0}}
+@media print{
+  body{background:#fff;color:#111}.top{display:none}
+  .card,.panel{background:#fff;border-color:#bbb;break-inside:avoid}
+  .c-head h3,.qa dt{color:#111}.verse{color:#222}.purpose,.qa dd,.step p{color:#111}
+  .hero h1{color:#8a6a10;-webkit-text-fill-color:#8a6a10}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <span class="brand">Una sola historia</span>
+  <nav class="nav" id="nav">
+    <a href="#escaleta">Escaleta</a><a href="#columna">Columna</a><a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a><a href="#p7">7</a><a href="#p8">8</a><a href="#s7">Conclusión</a><a href="#ajustes">Ajustes al guion</a><a href="#lineas">Líneas rojas</a><a href="#chat">Chat</a>
+  </nav>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Buscar historia o cita">
+    <button class="fbtn on" data-s="all">Todo</button>
+    <button class="fbtn" data-s="A">A</button><button class="fbtn" data-s="B">B</button>
+    <button class="fbtn" data-s="C">C</button><button class="fbtn" data-s="X">No afirmar</button>
+  </div>
+</div></header>
+
+<main>
+<div class="hero">
+  <div class="kicker">Podcast PD · Episodio 2 · Los 6.000 años, parte 2</div>
+  <h1>Una sola historia</h1>
+  <p>Guía para los presentadores: el orden de la conversación, la declaración de cada historia, el texto que la respalda,
+  la conexión que la une al plan y lo que conviene no decir. Cada tarjeta lleva su nivel de solidez para que sepamos
+  cuándo afirmamos con el texto en la mano y cuándo estamos contando una lectura.</p>
+</div>
+
+<!-- ESCALETA -->
+<section id="escaleta">
+  <div class="sec-h"><span class="num">0</span><h2>Escaleta del episodio</h2><span class="min">~60 min</span></div>
+  <div class="two">
+    <div class="panel">
+      <p style="font-size:13.5px;color:var(--gris);margin-bottom:6px">Sigue el guion de exposición (8 partes, ~30 min de exposición). Con la conversación entre los dos, el episodio da ~55-60 min.</p>
+      <ol class="escaleta">
+        <li><b>Gancho en frío (1 min).</b> Joás, sin saludo: "Una reina usurpa el trono y mata a la familia real. Un niño se salva y queda escondido seis años en el templo. Al séptimo año lo sacan, lo coronan, suenan las trompetas y cae Baal. Está en 2 Reyes 11... y hoy vamos a ver que la Biblia cuenta esa historia muchas veces." <i>La conclusión vuelve a Joás: el episodio abre y cierra con la misma imagen.</i></li>
+        <li><b>Bienvenida y oración (2 min).</b> Recién después del gancho.</li>
+        <li><b>Introducción (2 min).</b> "¿Por qué Dios hizo el mundo en seis días y descansó el séptimo, si no se cansa (Is 40:28)?"</li>
+        <li><b>1 Las llaves y el molde (4)</b> → <b>2 Patriarcas (3)</b> → <b>3 Moisés (4)</b> → <b>4 La tierra y los reyes (4)</b> → <b>5 Profetas (3)</b> → <b>6 Jesús (3)</b>.</li>
+        <li><b>7 La primera venida y Daniel 9 (3).</b> De los patrones a las fechas.</li>
+        <li><b>8 La fecha 2030 y las objeciones (2).</b> La cuenta de la serie y por qué no la afirmamos.</li>
+        <li><b>Conclusión (2).</b> Seis patrones, una historia; Joás; Heb 4:9; velar.</li>
+        <li><b>Preguntas del chat.</b> Ver la sección "Chat".</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3 style="font-size:16px;margin-bottom:8px">Cómo leer las tarjetas</h3>
+      <div class="solid" style="grid-template-columns:1fr 1fr">
+        <div><span class="badge b-A">A · En el texto</span><br>El dato está en la Biblia y la Biblia misma hace la conexión (Jesús con Jonás, Hebreos con el reposo). Se afirma con fuerza.</div>
+        <div><span class="badge b-B">B · Tipología</span><br>El dato está en el texto; la conexión con el plan es una lectura razonable y coherente con otras partes de la Escritura.</div>
+        <div><span class="badge b-C">C · Ilustración</span><br>Depende de una cuenta o una alegoría (×50, cifras sueltas). Se presenta como curiosidad: "los que defienden la teoría lo leen así".</div>
+        <div><span class="badge b-X">No afirmar</span><br>Fija fechas, choca con nuestra propia exposición o el dato está mal. Si sale en el chat, se responde, no se defiende.</div>
+      </div>
+      <p style="font-size:13.5px;color:var(--gris);margin-top:10px">Cada tarjeta: <span class="l-d">Lo que decimos</span> · <span class="l-v">El texto</span> · <span class="l-c">La conexión</span> · <span class="l-o">Cuidado</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EL HILO -->
+<section id="hilo">
+  <div class="sec-h"><span class="num">∴</span><h2>El hilo del argumento</h2></div>
+  <div class="two">
+    <div class="panel chain">
+      <div class="step"><span class="n">1</span><p>Dios anuncia el fin desde el principio.<small>Is 46:10. Premisa: la historia tiene diseño.</small></p></div>
+      <div class="arrow">↓ entonces buscamos el plan en el principio</div>
+      <div class="step"><span class="n">2</span><p>La semana de la creación es el molde: seis de trabajo, el séptimo de reposo.<small>Gn 2:2-3; Ex 20:11; Heb 4:4, 9.</small></p></div>
+      <div class="arrow">↓ con la llave de Pedro</div>
+      <div class="step"><span class="n">3</span><p>Para el Señor un día es como mil años.<small>2 Pe 3:8 (dicho a propósito de la tardanza de la venida, 3:4, 9); Sal 90:4.</small></p></div>
+      <div class="arrow">↓ y el patrón se repite</div>
+      <div class="step"><span class="n">4</span><p>Decenas de historias repiten los mismos números: 6→7, 2→3, el centro, el 40, el 8.<small>Partes 2 a 6.</small></p></div>
+      <div class="arrow">↓ conclusión</div>
+      <div class="step"><span class="n">5</span><p>La historia avanza hacia un reposo: el regreso de Cristo, el milenio y la tierra nueva.<small>Heb 4:9; Ap 20:4; Ap 21:1.</small></p></div>
+      <div class="arrow">↓ con un límite</div>
+      <div class="step"><span class="n">6</span><p>El patrón muestra la forma del plan, no la fecha.<small>Mt 24:36; Hch 1:7. Por eso ningún "2030".</small></p></div>
+    </div>
+    <div class="panel">
+      <h3 style="font-size:16px;margin-bottom:10px">Los patrones (código de color del deck)</h3>
+      <div class="legend">
+        <div class="leg k-llave"><b>Llave · 1 día = 1.000 años</b><span style="color:var(--marfil)">Nadie vive un "día" entero (Adán 930, Matusalén 969).</span></div>
+        <div class="leg k-67"><b>6 → 7</b><span style="color:var(--marfil)">Seis de espera o trabajo; al séptimo, libertad, victoria o corona.</span></div>
+        <div class="leg k-23"><b>2 → 3</b><span style="color:var(--marfil)">Dos días de ausencia; al tercero, vida, boda o resurrección.</span></div>
+        <div class="leg k-47"><b>4 de 7 · el centro</b><span style="color:var(--marfil)">En un grupo de siete, el del medio apunta al Mesías.</span></div>
+        <div class="leg k-40"><b>40</b><span style="color:var(--marfil)">Tiempo de prueba y espera (diluvio, Moisés, Goliat, Jonás, Jesús).</span></div>
+        <div class="leg k-50"><b>× 50 · jubileo</b><span style="color:var(--marfil)">Libertad y regreso a la tierra (Lv 25:10). La multiplicación es del estudio, no del texto.</span></div>
+        <div class="leg k-8"><b>8 · lo nuevo</b><span style="color:var(--marfil)">Tras los siete, algo nuevo y permanente (circuncisión, arca, Tabernáculos).</span></div>
+      </div>
+      <h3 style="font-size:16px;margin:16px 0 4px">La semana de milenios</h3>
+      <div class="timeline">
+        <div><b>1</b>Luz · caída</div><div><b>2</b>Aguas · diluvio</div><div><b>3</b>Semilla · Abraham</div><div><b>4</b>Sol · Cristo</div>
+        <div><b>5</b>Aves · Iglesia</div><div><b>6</b>Hombre · humanidad</div><div class="d7"><b>7</b>Reposo · milenio</div><div class="d8"><b>8</b>Eternidad</div>
+      </div>
+      <p style="font-size:13px;color:var(--gris);margin-top:8px">Las fronteras de cada milenio dependen de la cronología masorética; la Septuaginta suma más de mil años antes de Abraham.</p>
+    </div>
+  </div>
+</section>
+
+<section id="columna">
+  <div class="sec-h"><span class="num">⇣</span><h2>Columna vertebral: cómo se encadena cada parte</h2></div>
+  <p class="purpose">Una fila por parte. Si se pierden en la conversación, vuelvan aquí: la pregunta abre la parte, la idea es lo que tiene que quedar y el puente es la frase que entrega a la siguiente.</p>
+  <div class="panel" style="overflow-x:auto"><table id="spine"><tr><th>Parte</th><th>Pregunta que abre</th><th>Idea que debe quedar</th><th>Leer en voz alta</th><th>Puente a la siguiente</th></tr></table></div>
+</section>
+
+<div id="stations"></div>
+
+<!-- CIERRE -->
+<section id="s7">
+  <div class="sec-h"><span class="num">C</span><h2>Conclusión: una sola historia</h2><span class="min">~2 min</span></div>
+  <p class="purpose"><b class="l-d">Idea que debe quedar:</b> la creación dio el molde; patriarcas, Moisés, reyes, profetas y Jesús lo repitieron; todo apunta a un reposo y a la eternidad. La esperanza no depende de un cálculo.</p>
+  <div class="trans"><b>Transición de entrada</b>"Recapitulemos: más de treinta historias, seis patrones, una misma línea de tiempo."</div>
+  <div class="panel">
+    <table>
+      <tr><th>Patrón</th><th>Historias más fuertes (A/B)</th><th>Lo que anuncia</th></tr>
+      <tr><td class="k-llave"><b>1 día = 1.000</b></td><td>Adán (Gn 2:17; 5:5), la tradición de Justino e Ireneo</td><td>La historia se mide en días de mil años</td></tr>
+      <tr><td class="k-67"><b>6 → 7</b></td><td>Joás, Jericó, el siervo hebreo, el Sinaí (Ex 24:16), Naamán (2 R 5:14), la transfiguración</td><td>Seis milenios y un séptimo de reposo</td></tr>
+      <tr><td class="k-23"><b>2 → 3</b></td><td>Jonás (Mt 12:40), Os 6:2, Ester, Lázaro, Caná, los pozos de Isaac</td><td>La vida y la boda llegan al tercer día</td></tr>
+      <tr><td class="k-47"><b>4 de 7</b></td><td>Dn 9:27 (a la mitad), la menorá (Ex 25:31-37) y Cristo en medio de los candeleros (Ap 1:13), Hab 3:2</td><td>Cristo en el centro de la historia</td></tr>
+      <tr><td class="k-40"><b>40</b></td><td>Moisés (Hch 7), Jonás, el ayuno y la ascensión</td><td>Tiempo de prueba antes de la promesa</td></tr>
+      <tr><td class="k-8"><b>8</b></td><td>Noé (1 Pe 3:20), Tabernáculos (Lv 23:36; Jn 7:37)</td><td>Nuevos cielos y nueva tierra (Ap 21:1)</td></tr>
+    </table>
+  </div>
+  <div class="two" style="margin-top:14px">
+    <div class="panel">
+      <h3 style="font-size:16px;margin-bottom:6px">Lo que conecta todo</h3>
+      <p style="font-size:15px">Un rey escondido y luego coronado (Joás); un libertador escondido y luego exaltado (Moisés, José); un pueblo que espera y vence al séptimo (Jericó); un amigo que tarda dos días y da vida al tercero (Lázaro). El Rey vino en el centro de los tiempos, hoy ministra en el santuario celestial (Heb 8:1-2; 9:24) y volverá a reinar.</p>
+      <p class="verse" style="margin-top:10px">"Por tanto, queda un reposo para el pueblo de Dios." <cite>Hebreos 4:9</cite></p>
+    </div>
+    <div class="panel">
+      <h3 style="font-size:16px;margin-bottom:6px">Frase de salida</h3>
+      <p style="font-size:15px">"No sabemos el día ni la hora, y no los vamos a calcular. Lo que la Biblia sí nos muestra es la forma de la historia: seis de espera, un séptimo de reposo y una eternidad nueva. Y el que la cuenta es el mismo que la cumple."</p>
+      <p class="verse" style="margin-top:10px">"Ciertamente vengo en breve. Amén; sí, ven, Señor Jesús." <cite>Apocalipsis 22:20</cite></p>
+    </div>
+  </div>
+</section>
+
+<!-- AJUSTES -->
+<section id="ajustes">
+  <div class="sec-h"><span class="num">✎</span><h2>Ajustes al guion de exposición</h2></div>
+  <p class="purpose">Frases del guion del 2-dic que conviene cambiar antes de grabar. Izquierda: lo que dice el guion; derecha: cómo decirlo.</p>
+  <div class="panel" style="overflow-x:auto"><table>
+    <tr><th>Parte</th><th>El guion dice</th><th>Decir</th></tr>
+    <tr><td>1</td><td>"un día delante del Señor es como mil años"</td><td>Verbatim RVR60: "para con el Señor un día es como mil años, y mil años como un día" (2 Pe 3:8).</td></tr>
+    <tr><td>1</td><td>El jubileo como "segunda llave"</td><td>Decir que la multiplicación × 50 la propone el estudio; el texto solo da el año cincuenta de libertad (Lv 25:10). La llave bíblica explícita de tiempo es día por año (Ez 4:6; Nm 14:34).</td></tr>
+    <tr><td>2</td><td>Gn 2:17 "el día que de él comieres, morirás"</td><td>"el día que de él comieres, ciertamente morirás".</td></tr>
+    <tr><td>2</td><td>"Noé, cuyo nombre significa descanso"</td><td>"Noé, nombre que suena a descanso; Gn 5:29 lo explica como alivio del trabajo".</td></tr>
+    <tr><td>3</td><td>Las tres fiestas de otoño "siguen pendientes"</td><td>"apuntan a la obra final de Cristo". En nuestra lectura la Expiación antitípica está en curso desde 1844 (Dn 8:14; Heb 9).</td></tr>
+    <tr><td>3</td><td>Josué "hace entrar al pueblo" como cumplimiento</td><td>Heb 4:8: Josué no dio el reposo definitivo; queda un reposo (4:9) que da el que lleva su nombre, Jesús.</td></tr>
+    <tr><td>3</td><td>"Mil quinientos años después, Cristo sube en una nube"</td><td>"Unos mil quinientos años después" (depende de la fecha del Éxodo).</td></tr>
+    <tr><td>4</td><td>Salomón "siete días, y al octavo despide al pueblo"</td><td>"siete días y otros siete, catorce, y al octavo día despidió al pueblo" (1 R 8:65-66).</td></tr>
+    <tr><td>4</td><td>Rut "mejor que siete hijos"</td><td>RVR60: "de más valor para ti que siete hijos" (Rut 4:15).</td></tr>
+    <tr><td>4</td><td>"930 de Adán + 70 de David = mil"</td><td>Añadir que es una tradición judía posterior, no texto bíblico. "Postrer Adán" es 1 Co 15:45.</td></tr>
+    <tr><td>5</td><td>Job: "seis mil camellos, mil yuntas y mil asnas"</td><td>Job 42:12 también da 14.000 ovejas. Mencionarlas, o no usar el "6 + 1 + 1".</td></tr>
+    <tr><td>5</td><td>Elías: "tres años y medio, como el ministerio de Jesús"</td><td>La duración del ministerio se deduce (las Pascuas de Juan; Dn 9:27); no se dice explícitamente.</td></tr>
+    <tr><td>5</td><td>Ezequiel: "veinte por seis, ciento veinte"</td><td>Dejarlo fuera o como curiosidad: mezcla siclos y una fracción de hin. Lo fuerte de Ez 4 es "día por año" (4:6).</td></tr>
+    <tr><td>7</td><td>"la lámpara principal de la menorá se apagaba"</td><td>Yoma 39b habla de la lámpara occidental. "70 − 40 = 30" es la inferencia de la serie.</td></tr>
+    <tr><td>7</td><td>Decreto de Artajerjes en el 458 a.C. → 26 → cruz en el 30</td><td>Presentarlo como la cuenta de la serie. La nuestra: 457 a.C. → 27 (bautismo) → 31 (cruz, a la mitad) → 34. La diferencia es cómo se cuenta el séptimo año de Artajerjes (Esd 7:7-9).</td></tr>
+    <tr><td>7</td><td>"la segunda mitad quedó pendiente tras una pausa de dos mil años"</td><td>Atribuirlo a la serie y decir que no lo compartimos: las setenta semanas son una unidad continua (Dn 9:24), y nuestra exposición del 1844 depende de eso.</td></tr>
+    <tr><td>8</td><td>Hch 1:7 "No toca a vosotros saber..."</td><td>"No os toca a vosotros saber los tiempos o las sazones".</td></tr>
+    <tr><td>8</td><td>"se calcularon fechas que no se cumplieron, como 1844 o 1988"</td><td><b>Cambiar.</b> 1844 no salió de sumar patrones, sino de una profecía de tiempo explícita (Dn 8:14) con la llave día por año; en nuestra lectura la fecha se cumplió y lo equivocado fue el evento esperado. Usar 1988 (Whisenant) como ejemplo de fecha fallida.</td></tr>
+  </table></div>
+</section>
+
+<!-- LINEAS ROJAS -->
+<section id="lineas">
+  <div class="sec-h"><span class="num">!</span><h2>Líneas rojas y correcciones al material base</h2></div>
+  <div class="panel red">
+    <h3 style="font-size:16px;margin-bottom:6px">No decir (aunque esté en el PDF o en la serie "Messiah 2030")</h3>
+    <ul>
+      <li><b>Cualquier fecha, incluido 2030.</b> "20 piezas + 30 piezas = 2030" (José/Judas) y "390 × 7 y 40 × 7 × 7 → 2030" (Ezequiel) fijan fecha y son cuentas a la carta. Mt 24:36; Hch 1:7.</li>
+      <li><b>La "pausa de 2.000 años" en Daniel 9.</b> Es la lectura del paréntesis futurista. Nuestra propia exposición de las 70 semanas (457 a.C. → 34 d.C.) y del 1844 las toma como continuas. Del Dn 9 usamos la cronología continua; para el patrón 4 de 7 solo tomamos "a la mitad de la semana".</li>
+      <li><b>Job sin las ovejas.</b> Job 42:12 dice 14.000 ovejas, 6.000 camellos, 1.000 yuntas y 1.000 asnas. Contar solo 6.000 + 1.000 + 1.000 es seleccionar; quien lea el versículo lo nota.</li>
+      <li><b>Job 5:19 como palabra de Dios en boca de Job.</b> Lo dice Elifaz, uno de los amigos a quienes Dios después corrige (Job 42:7). Citarlo como "uno de los amigos lo dijo así", y apoyar el 6→7 en otros textos.</li>
+      <li><b>"Siete días y al octavo" en Salomón.</b> 1 Re 8:65 dice siete días y otros siete, catorce en total; luego "al octavo día despidió al pueblo".</li>
+      <li><b>"Pedro une el diluvio con el agua del segundo día".</b> Pedro no habla del segundo día. Lo cercano es 2 Pe 3:5-6: la tierra "proviene del agua" y el mundo de entonces "pereció anegado en agua".</li>
+      <li><b>"Las tres fiestas de otoño están pendientes".</b> En nuestra lectura del santuario la Expiación antitípica está en curso desde 1844 (Dn 8:14; Heb 9). Decir "se cumplen en la obra final de Cristo".</li>
+      <li><b>La frase de los diez nombres de Génesis 5 como prueba.</b> Las etimologías son discutidas: curiosidad, nunca argumento.</li>
+      <li><b>"Adán + David = 1.000" como texto bíblico.</b> Es una tradición judía posterior; citarla así.</li>
+      <li><b>Leer el patrón de milenios contra la semana literal.</b> Para nosotros Génesis 1 son días literales (Ex 20:11). El patrón es una lectura añadida, no un reemplazo.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section id="chat">
+  <div class="sec-h"><span class="num">?</span><h2>Preguntas probables del chat</h2></div>
+  <div class="panel">
+    <dl class="qa">
+      <dt>"¿Entonces Cristo viene en 2030?"</dt>
+      <dd>No. Jesús dijo que del día y la hora nadie sabe (Mt 24:36) y que no nos toca saber los tiempos (Hch 1:7). Los patrones muestran la forma del plan; quien saca una fecha de ellos está sumando por su cuenta. Muchos ya fijaron fechas con este mismo método y fallaron.</dd>
+      <dt>"¿La Biblia da exactamente 6.000 años?"</dt>
+      <dd>La cronología del texto masorético da unos 4.000 años de Adán a Cristo (cuenta tipo Ussher, 4004 a.C.). La Septuaginta suma más de mil años antes de Abraham. Por eso hablamos de "unos seis mil años", como lo hicieron judíos y cristianos antiguos (Sanedrín 97a; Epístola de Bernabé 15; Ireneo, Contra las herejías V.28.3).</dd>
+      <dt>"¿Esto no es numerología?"</dt>
+      <dd>Hay que separar dos cosas. Unas conexiones las hace la propia Biblia: Jonás y la resurrección (Mt 12:40), Josué y el reposo (Heb 4:8-9), el diluvio y el bautismo (1 Pe 3:20-21), el jubileo en Lucas 4. Otras son cuentas nuestras (× 50, sumas de cifras). A las primeras las afirmamos; a las segundas las presentamos como ilustración.</dd>
+      <dt>"¿El milenio es en la tierra?"</dt>
+      <dd>Los redimidos "vivieron y reinaron con Cristo mil años" (Ap 20:4), y Jeremías ve la tierra "asolada y vacía" (Jer 4:23). Hasta el Talmud conserva la idea: seis mil años el mundo existe y mil estará desolado (Sanedrín 97a, Rav Ketina).</dd>
+      <dt>"¿Y si Génesis 1 no son días literales?"</dt>
+      <dd>El cuarto mandamiento basa el sábado en seis días literales y un séptimo (Ex 20:11). Si los días no fueran literales, el mandamiento pierde su fundamento. El patrón de milenios se apoya en esa semana real, no la reemplaza.</dd>
+      <dt>"La transfiguración: ¿seis días u ocho?"</dt>
+      <dd>Mateo y Marcos dicen "seis días después"; Lucas, "como ocho días después" (Lc 9:28). Se suele explicar como cuenta inclusiva (Lucas incluye el día de partida y el de llegada). No ocultarlo: mostrarlo fortalece la honestidad del estudio.</dd>
+    </dl>
+  </div>
+</section>
+
+<div class="foot">
+  Base: "Tema 2 - 6000 años Part 2" (infografía "Una sola historia", 32 historias). Citas bíblicas: Reina-Valera 1960. Tradición antigua: Talmud, Sanedrín 97a; Epístola de Bernabé 15; Justino, Diálogo con Trifón 81; Ireneo, Contra las herejías V.23 y V.28. Deck en pantalla del 27-nov: <code>Podcast/Viernes 27 Nov 2026/slides.html</code>.
+</div>
+</main>
+
+<script>
+const P={llave:["k-llave","1 día = 1.000"],"67":["k-67","6 → 7"],"23":["k-23","2 → 3"],"47":["k-47","4 de 7"],"50":["k-50","× 50"],"8":["k-8","8"],"40":["k-40","40"]};
+const S={A:"A · En el texto",B:"B · Tipología",C:"C · Ilustración",X:"No afirmar"};
+
+const ST=[
+{id:"s1",n:"1",t:"Las llaves y el molde",min:"~4 min",q:"¿Cómo se lee la semana de la creación como plano de la historia?",idea:"Hay una llave (2 Pe 3:8), una herramienta del estudio (× 50) y un molde de ocho días. Y una regla: forma, no fecha.",leer:"2 Pe 3:8 · Is 46:10",puente:"\"Si la llave sirve, tiene que abrir la primera historia después de la creación: la de Adán.\"",
+ purpose:"Plantar las reglas del juego: por qué buscamos el plan en Génesis 1, cuál es la llave y hasta dónde llega.",
+ trans:"\"Si Dios anuncia el fin desde el principio, el primer lugar donde buscarlo es el principio.\"",
+ cards:[
+ {t:"La premisa: el fin anunciado desde el principio",ref:"Is 46:10",p:[],s:"B",
+  d:"La historia no es azar: Dios la diseñó y la anunció desde el comienzo.",
+  v:["que anuncio lo por venir desde el principio, y desde la antigüedad lo que aún no era hecho; que digo: Mi consejo permanecerá, y haré todo lo que quiero","Isaías 46:10"],
+  c:"Si el fin está anunciado desde el principio, tiene sentido buscar el plan en el principio: Génesis 1. Ese es el puente hacia la semana como molde.",
+  o:"El versículo afirma el control de Dios sobre la historia; no dice que Génesis 1 sea un calendario. El paso al \"molde\" es nuestra lectura."},
+ {t:"Seis días de trabajo, el séptimo de reposo",ref:"Gn 2:2-3; Ex 20:11; Heb 4:4, 9",p:["67"],s:"A",
+  d:"La semana termina en reposo, y la historia también terminará en reposo.",
+  v:["Porque en seis días hizo Jehová los cielos y la tierra, el mar, y todas las cosas que en ellos hay, y reposó en el séptimo día","Éxodo 20:11"],
+  c:"Hebreos 4 une el séptimo día de la creación (4:4) con \"un reposo para el pueblo de Dios\" (4:9). El propio Nuevo Testamento lee el séptimo día como anticipo del reposo final.",
+  o:"Para nosotros los días de Génesis 1 son literales (Ex 20:11 lo exige). El patrón de milenios es una lectura añadida: no sustituye la semana literal ni el sábado."},
+ {t:"La llave: un día es como mil años",ref:"2 Pe 3:8; Sal 90:4",p:["llave"],s:"B",
+  d:"Para el Señor un día es como mil años; con esa llave, cada día de la creación representaría un milenio.",
+  v:["Mas, oh amados, no ignoréis esto: que para con el Señor un día es como mil años, y mil años como un día.","2 Pedro 3:8"],
+  c:"Pedro lo escribe contra los que se burlan de la tardanza de la venida (2 Pe 3:3-4, 9). El contexto es la segunda venida: la llave apunta al fin de la historia.",
+  o:"Es una comparación (\"como\"), no una ecuación. Decir \"es como mil años\", no \"equivale exactamente\"."},
+ {t:"El octavo: lo nuevo y eterno",ref:"Gn 17:12; Lv 23:36; Ap 21:1",p:["8"],s:"B",
+  d:"Después del séptimo viene un octavo que estrena algo nuevo y permanente: la tierra nueva.",
+  v:["Vi un cielo nuevo y una tierra nueva; porque el primer cielo y la primera tierra pasaron, y el mar ya no existía más.","Apocalipsis 21:1"],
+  c:"En la Biblia el 8 abre un ciclo nuevo: la circuncisión al octavo día (Gn 17:12), ocho personas en el arca (1 Pe 3:20), el octavo día de Tabernáculos (Lv 23:36).",
+  o:"Génesis 1 no tiene día 8: es una extensión del patrón. Decirlo así."},
+ {t:"El jubileo y la multiplicación × 50",ref:"Lv 25:10",p:["50"],s:"C",
+  d:"Los que defienden la teoría multiplican por 50 (el jubileo): 40 → 2.000, 80 → 4.000, 120 → 6.000, 140 → 7.000.",
+  v:["Y santificaréis el año cincuenta, y pregonaréis libertad en la tierra a todos sus moradores; ese año os será de jubileo","Levítico 25:10"],
+  c:"El jubileo sí es el año de libertad y regreso, y Jesús lo proclama en Lc 4:19. La multiplicación × 50 es una herramienta del estudio.",
+  o:"Es la pieza más débil del método: casi cualquier número × 50 da algo. Usarla como ilustración, nunca como prueba."},
+ {t:"La tradición antigua ya lo leyó así",ref:"Sanedrín 97a; Bernabé 15; Ireneo V.28.3",p:["llave","67"],s:"B",
+  d:"No es una idea moderna: judíos y cristianos de los primeros siglos hablaban de seis mil años y un séptimo de reposo.",
+  v:null,
+  c:"El Talmud (Sanedrín 97a) divide la historia en tres periodos de dos mil años y dice que el mundo existe seis mil años y mil estará desolado (Rav Ketina): coincide con nuestra lectura del milenio, con la tierra asolada mientras los redimidos reinan con Cristo (Jer 4:23; Ap 20:4). La Epístola de Bernabé (15) e Ireneo (V.28.3) hablan de seis mil años.",
+  o:"Que lo dijeran los antiguos prueba que la idea es antigua, no que sea verdadera. Bernabé es un escrito cristiano temprano, no Escritura."}
+ ]},
+{id:"s2",n:"2",t:"Los patriarcas",min:"~3 min",q:"¿Aparece el plan en las primeras vidas de Génesis?",idea:"Nadie vive un día de mil años; el séptimo anuncia la venida; dos de contienda y al tercero paz.",leer:"Gn 2:17",puente:"\"De una familia pasamos a un pueblo. Y la vida del hombre que lo libera está cortada en tres cuarentas exactos.\"",
+ purpose:"Mostrar que el plan aparece en las vidas y en los números de Génesis, desde Adán hasta José.",
+ trans:"\"Si la llave funciona, la primera historia que tiene que abrir es la de Adán.\"",
+ cards:[
+ {t:"Adán: nadie vive un día entero",ref:"Gn 2:17; 5:5, 27",p:["llave"],s:"B",
+  d:"Dios dijo \"el día que de él comieres, ciertamente morirás\", y Adán murió a los 930: no llegó a completar un día de mil años. Ni Matusalén, con 969.",
+  v:["porque el día que de él comieres, ciertamente morirás.","Génesis 2:17"],
+  c:"Justino (Diálogo 81) e Ireneo (V.23) ya lo leían así: la sentencia se cumplió dentro de un \"día del Señor\". Es la mejor puerta de entrada a la llave de 2 Pe 3:8.",
+  o:"La lectura natural también vale: ese día quedó sujeto a la muerte. Las dos lecturas se suman; no hay que negar la primera."},
+ {t:"Enoc, Lamec y Noé",ref:"Gn 5:29, 31; Jud 14",p:["67"],s:"B",
+  d:"Enoc, el séptimo desde Adán, anuncia la venida del Señor. Lamec vive 777 años y llama a su hijo Noé, nombre que suena a \"descanso\".",
+  v:["De éstos también profetizó Enoc, séptimo desde Adán, diciendo: He aquí, vino el Señor con sus santas decenas de millares","Judas 14"],
+  c:"Que el séptimo sea el que anuncia la venida lo dice Judas, no nosotros. Y Gn 5:29 explica el nombre de Noé como alivio del trabajo bajo la maldición: el descanso.",
+  o:"777 es la cifra del texto masorético (la Septuaginta da 753). La frase de los diez nombres de Génesis 5 depende de etimologías discutidas: solo como curiosidad."},
+ {t:"Noé: siete días, ocho personas, el mes séptimo",ref:"Gn 7:4; 8:4; 1 Pe 3:20",p:["67","8"],s:"A",
+  d:"Siete días de aviso antes de la lluvia, ocho personas salvadas, y el arca reposa en el mes séptimo.",
+  v:["en el arca, en la cual pocas personas, es decir, ocho, fueron salvadas por agua.","1 Pedro 3:20"],
+  c:"Pedro (1 Pe 3:20-21) y Jesús (Mt 24:37-39) usan el diluvio como figura del fin: la tipología la autoriza el Nuevo Testamento. Sumando las edades de Génesis 5 y 7:6, el diluvio cae en el año 1656 de Adán: dentro del día 2, el de las aguas (lectura B, según el texto masorético).",
+  o:"Pedro no habla del \"segundo día\". Lo cercano es 2 Pe 3:5-6 (la tierra proviene del agua). El 1656 es la cuenta masorética."},
+ {t:"Abraham e Isaac: los pozos",ref:"Gn 12:4; 21:31; 26:20-23",p:["23","67"],s:"B",
+  d:"Isaac cava dos pozos con pleito, el tercero en paz (Rehobot, \"espacio\") y luego sube a Beerseba.",
+  v:["y abrió otro pozo, y no riñeron sobre él; y llamó su nombre Rehobot, y dijo: Porque ahora Jehová nos ha prosperado","Génesis 26:22"],
+  c:"Dos de contienda y al tercero paz: el mismo 2 → 3 de Oseas 6:2. Beerseba es \"pozo del juramento\", y el juramento se selló con siete corderas (Gn 21:28-31): en hebreo \"siete\" y \"jurar\" comparten raíz. Abraham, además, recibe la promesa cerca del año 2000 de Adán: el día 3, el de la semilla.",
+  o:"\"175 = 7.000 ÷ 40\" es pura aritmética: dejarla fuera o mencionarla como curiosidad."},
+ {t:"José: el rechazado que salva",ref:"Gn 37:28; 41:46; Hch 7:9-14",p:[],s:"B",
+  d:"Vendido por sus hermanos, a los 30 años sirve a Faraón y salva a su familia y a las naciones. Jesús empieza su ministerio \"como de treinta años\" (Lc 3:23).",
+  v:["Era José de edad de treinta años cuando fue presentado delante de Faraón rey de Egipto","Génesis 41:46"],
+  c:"José rechazado por los suyos y salvador de los de afuera es una de las figuras de Cristo más sólidas de Génesis; Esteban la recuerda en Hechos 7:9-14.",
+  o:"NO usar \"20 piezas + 30 piezas = 2030\": fija fecha y mezcla dos historias distintas.",x:true}
+ ]},
+{id:"s3",n:"3",t:"Moisés y el Éxodo",min:"~4 min",q:"¿Qué pasa cuando el plan entra en la Ley?",idea:"La vida de Moisés, el Sinaí, el santuario, las fiestas y el siervo cuentan la historia completa; y el reposo no lo da Moisés ni Josué, sino Jesús (Heb 4:8-9).",leer:"Hch 7:23, 30, 36 · Ex 24:16",puente:"\"Moisés no entra a la tierra. Entra Josué, Yehoshúa. Veamos qué pasa cuando el pueblo cruza el Jordán.\"",
+ purpose:"El plan completo dentro de la Ley: la vida de Moisés, el Sinaí, el santuario, las fiestas y el jubileo.",
+ trans:"\"De una familia pasamos a un pueblo. Y la vida del que lo saca de Egipto está cortada en tres tramos iguales.\"",
+ cards:[
+ {t:"La vida de Moisés y el nombre de Josué",ref:"Ex 7:7; Dt 34:7; Hch 7:23-36; Heb 4:8-9",p:["40","50"],s:"A",
+  d:"Tres tramos de 40 años; sale con la Pascua a los 80, muere a los 120, y el que entra a la tierra es Josué: Yehoshúa, el mismo nombre de Jesús.",
+  v:["Porque si Josué les hubiera dado el reposo, no hablaría después de otro día.","Hebreos 4:8"],
+  c:"En griego, Hebreos llama a Josué Iēsous, el mismo nombre de Jesús. Moisés, la Ley, no entra a la tierra. Josué entra, pero Hebreos dice que no dio el reposo definitivo (4:8): queda un reposo (4:9), y lo da el que lleva su mismo nombre, Jesús. Es la conexión más fuerte de la estación.",
+  o:"\"80 × 50 = 4.000, la cruz\" depende de fechar la cruz cerca del año 4.000 de Adán (cronología masorética). Presentarlo como cuenta del estudio (C)."},
+ {t:"El Sinaí: al tercer día y al séptimo",ref:"Ex 19:11, 16; 24:16-18",p:["23","67","40"],s:"A",
+  d:"Dios desciende al tercer día con trompeta y nube; la nube cubre el monte seis días y al séptimo llama a Moisés, que sube y está 40 días.",
+  v:["y la nube lo cubrió por seis días; y al séptimo día llamó a Moisés de en medio de la nube.","Éxodo 24:16"],
+  c:"Dos patrones en una misma escena: el tercer día con trompeta y la gloria al séptimo. La trompeta vuelve en la segunda venida (1 Ts 4:16).",
+  o:"\"40 días en el monte = Ascensión\" es analogía (Jesús también 40 días, Hch 1:3), no prueba."},
+ {t:"El santuario: un mapa del plan",ref:"Ex 25-27; Heb 8:5; Ap 1:13; Ap 21:16",p:["47"],s:"B",
+  d:"El santuario es una figura del plan de salvación; la menorá tiene siete lámparas con la central en el centro, y el Santísimo es un cubo.",
+  v:["los cuales sirven a lo que es figura y sombra de las cosas celestiales","Hebreos 8:5"],
+  c:"Hebreos 8:5 autoriza leer el santuario como sombra del cielo: es nuestra columna. Cristo aparece \"en medio de los siete candeleros\" (Ap 1:13), y la Nueva Jerusalén es un cubo como el Lugar Santísimo del templo de Salomón, 20 × 20 × 20 codos (1 R 6:20; Ap 21:16): la presencia de Dios es la meta.",
+  o:"Las cifras del PDF (1.500 · 2.000 · 1.000) son C: el 1.500 es el área de la cortina del atrio (300 codos de perímetro × 5 de alto, Ex 27:18), no un \"muro\"; los volúmenes se deducen de las tablas (Ex 26), el texto no los da."},
+ {t:"Las siete fiestas y el octavo día",ref:"Lv 23; 1 Co 5:7; 15:20; Jn 7:37",p:["47","8"],s:"B",
+  d:"Siete fiestas: cuatro en primavera y tres en otoño; Tabernáculos dura siete días y añade un octavo.",
+  v:["En el último y gran día de la fiesta, Jesús se puso en pie y alzó la voz, diciendo: Si alguno tiene sed, venga a mí y beba.","Juan 7:37"],
+  c:"El Nuevo Testamento afirma el cumplimiento de las de primavera: \"nuestra pascua, que es Cristo\" (1 Co 5:7), \"primicias de los que durmieron\" (1 Co 15:20), Pentecostés (Hch 2). Las de otoño apuntan a la obra final de Cristo.",
+  o:"Matiz propio: la Expiación antitípica está en curso desde 1844 (Dn 8:14; Heb 9). No decir que las de otoño \"no han empezado\". Si Jn 7:37 es el día 7 o el 8 se discute."},
+ {t:"El siervo y el jubileo",ref:"Ex 21:2; Lv 25:10; Lc 4:18-19",p:["67","50"],s:"B",
+  d:"El siervo trabaja seis años y sale libre al séptimo; cada 50 años, libertad y regreso a la tierra de los padres.",
+  v:["Si comprares siervo hebreo, seis años servirá; mas al séptimo saldrá libre, de balde.","Éxodo 21:2"],
+  c:"Jesús abre su ministerio leyendo el pregón de libertad (Lc 4:18-19): la libertad del séptimo es figura de la redención. \"De balde\": la libertad es gratuita, como la gracia.",
+  o:"\"120 jubileos = 6.000\" toma Gn 6:3, que en contexto habla de los 120 años antes del diluvio o del límite de la vida. Es lectura C."}
+ ]},
+{id:"s4",n:"4",t:"La tierra prometida y los reyes",min:"~4 min",q:"¿Cómo se ve el plan cuando Israel ya tiene tierra y rey?",idea:"Entrar, redimir, reinar y coronar: Joás, el rey escondido seis años y coronado al séptimo, es la imagen central.",leer:"2 R 11:3",puente:"\"Joás esperó seis años escondido. Los profetas también hablan de un tiempo de espera, y le ponen números.\"",
+ purpose:"Entrar, redimir, reinar y coronar al rey escondido: Josué, Rut, David, Salomón y Joás.",
+ trans:"\"Josué ya entró con su nombre en la conversación. Ahora mire cómo conquista la primera ciudad.\"",
+ cards:[
+ {t:"Josué y Jericó",ref:"Jos 3:4; 6:3-5; Ap 11:15",p:["67"],s:"B",
+  d:"El pueblo sigue al arca a 2.000 codos; en Jericó dan una vuelta seis días, el séptimo siete vueltas con siete trompetas, y caen los muros.",
+  v:["El séptimo ángel tocó la trompeta, y hubo grandes voces en el cielo, que decían: Los reinos del mundo han venido a ser de nuestro Señor y de su Cristo","Apocalipsis 11:15"],
+  c:"Jericó es el 6 → 7 más limpio de la Biblia: seis días de rodeo y victoria al séptimo con trompetas. Apocalipsis cierra su serie de siete trompetas con el reino entregado a Cristo.",
+  o:"\"2.000 codos = 2.000 años\" es ilustración (C)."},
+ {t:"Rut y Booz, el redentor",ref:"Rut 3:15; 4:10, 15",p:["67"],s:"C",
+  d:"Booz, el redentor, da a Rut seis medidas de cebada y después se casa con ella; a Rut la llaman \"de más valor que siete hijos\".",
+  v:["pues tu nuera, que te ama, lo ha dado a luz; y ella es de más valor para ti que siete hijos.","Rut 4:15"],
+  c:"Booz como pariente redentor (go'el) es figura del Redentor, y la novia extranjera redimida apunta a la Iglesia y a las bodas del Cordero (Ap 19:7).",
+  o:"La figura del redentor es B; las seis medidas como seis milenios es C. El hebreo ni siquiera dice qué medida."},
+ {t:"David: el gigante y el reino",ref:"1 S 17:16, 40; 2 S 5:4",p:["40","llave"],s:"B",
+  d:"Goliat desafía a Israel 40 días; David lo vence. Empieza a reinar a los 30 y reina 40 años: muere a los 70.",
+  v:["Era David de treinta años cuando comenzó a reinar, y reinó cuarenta años.","2 Samuel 5:4"],
+  c:"David, el ungido que vence al gigante, es el tipo mesiánico por excelencia: Jesús es el \"Hijo de David\". Una tradición judía posterior dice que Adán cedió 70 de sus años a David: 930 + 70 = 1.000.",
+  o:"Lo de Adán y David es leyenda rabínica, no texto bíblico. \"Muere a los 70\" se deduce de 30 + 40."},
+ {t:"Salomón: el templo y el trono",ref:"1 R 6:38; 8:65-66; 10:10, 19",p:["67","8","50"],s:"B",
+  d:"Edifica el templo en siete años; la fiesta dura siete días y otros siete, y al octavo día despide al pueblo. Su trono tiene seis gradas.",
+  v:["por siete días y aun por otros siete días, esto es, por catorce días. Y al octavo día despidió al pueblo","1 Reyes 8:65-66"],
+  c:"El hijo de David que construye la casa de Dios y reina en paz es figura del reino mesiánico. Al trono se llega subiendo seis gradas.",
+  o:"El PDF dice \"siete días y al octavo\": son catorce (2 Cr 7:9-10: siete de dedicación, siete de fiesta y al octavo la asamblea solemne). \"120 talentos de la reina de Sabá = 6.000\" es C."},
+ {t:"Joás: el rey escondido seis años",ref:"2 R 11:1-21; Heb 9:24",p:["67"],s:"B",
+  d:"Atalía usurpa el trono y mata a la familia real. El niño Joás queda escondido seis años en la casa de Jehová; en el año séptimo lo coronan con trompetas y cae Baal.",
+  v:["Y estuvo con ella escondido en la casa de Jehová seis años; y Atalía fue reina sobre el país.","2 Reyes 11:3"],
+  c:"La historia más redonda del estudio, y por eso el gancho del episodio: un usurpador en el trono, el rey legítimo oculto en el templo, coronado al séptimo. Hoy Cristo está en el santuario celestial \"para presentarse ahora por nosotros ante Dios\" (Heb 9:24) y volverá a reinar.",
+  o:"\"Tenía siete años\" (2 R 11:21) es real; no forzar más el número."}
+ ]},
+{id:"s5",n:"5",t:"Los profetas y los escritos",min:"~3 min",q:"¿Los profetas repiten los mismos números?",idea:"3½, 7 y 2 → 3 en Elías, Eliseo, Ester y Jonás; Os 6:2 y Hab 3:2 son los textos clave; y Ezequiel nos da la llave día por año.",leer:"Os 6:2 · Hab 3:2",puente:"\"Oseas dijo: en el tercer día. Siglos después, el que cumple esa promesa la actúa en sus propios milagros.\"",
+ purpose:"Los mismos números en Elías, Eliseo, Job, Ester, Jonás, Ezequiel, Daniel y Oseas, y la llave día por año.",
+ trans:"\"Hasta aquí fueron historias. Ahora los profetas, que además de contar historias, hablan del tiempo.\"",
+ cards:[
+ {t:"Elías y la viuda",ref:"1 R 17:17-24; Lc 4:25; Stg 5:17",p:["23"],s:"B",
+  d:"Tres años y medio sin lluvia. El hijo de la viuda muere; Elías se tiende sobre él tres veces y vuelve a vivir.",
+  v:["cuando el cielo fue cerrado por tres años y seis meses, y hubo una gran hambre en toda la tierra","Lucas 4:25"],
+  c:"Los tres años y medio reaparecen en la profecía: \"tiempo, y tiempos, y medio tiempo\" (Dn 7:25), \"un tiempo, y tiempos, y la mitad de un tiempo\" (Ap 12:14), los 1.260 días. Y Jesús trae esta misma historia en Lucas 4.",
+  o:"1 R 18:1 dice \"en el tercer año\"; el Nuevo Testamento da tres años y seis meses. Se suele explicar porque cuentan desde momentos distintos."},
+ {t:"Eliseo y Naamán: siete veces",ref:"2 R 4:35; 5:14; Lc 4:27",p:["67"],s:"B",
+  d:"El hijo de la sunamita estornuda siete veces y abre los ojos; Naamán se zambulle siete veces y su carne queda como la de un niño.",
+  v:["y se zambulló siete veces en el Jordán, conforme a la palabra del varón de Dios; y su carne se volvió como la carne de un niño, y quedó limpio.","2 Reyes 5:14"],
+  c:"Al séptimo, la restauración completa. Jesús usa a Naamán en Lc 4:27 como ejemplo de la gracia que llega a las naciones.",
+  o:""},
+ {t:"Job: la prueba y el doble",ref:"Job 5:19; 42:10-16",p:["67","50"],s:"C",
+  d:"Tras la prueba Dios le da el doble; vive 140 años más y ve cuatro generaciones.",
+  v:["Después de esto vivió Job ciento cuarenta años, y vio a sus hijos, y a los hijos de sus hijos, hasta la cuarta generación.","Job 42:16"],
+  c:"La restauración después de la prueba es el corazón de la historia (Stg 5:11). \"140 × 50 = 7.000\" es la cuenta del estudio.",
+  o:"Job 42:12 incluye 14.000 ovejas: no contar solo 6.000 + 1.000 + 1.000. Y Job 5:19 (\"en seis tribulaciones... y en la séptima\") lo dice Elifaz, a quien Dios corrige (42:7): no citarlo como palabra de Dios.",x:true},
+ {t:"Ester: al tercer día ante el rey",ref:"Est 4:16; 5:1-2",p:["23"],s:"B",
+  d:"Tres días de ayuno; al tercer día la reina entra ante el trono y el rey le extiende el cetro: vida en lugar de muerte.",
+  v:["Aconteció que al tercer día se vistió Ester su vestido real, y entró en el patio interior de la casa del rey","Ester 5:1"],
+  c:"Al tercer día, la novia ante el Rey y la vida en vez de la muerte: el mismo patrón de Oseas 6:2 y de la resurrección.",
+  o:""},
+ {t:"Jonás: la conexión la hace Jesús",ref:"Jon 1:17; 3:4; Mt 12:40",p:["23","40"],s:"A",
+  d:"Tres días en el pez; Nínive recibe 40 días para arrepentirse.",
+  v:["Porque como estuvo Jonás en el vientre del gran pez tres días y tres noches, así estará el Hijo del Hombre en el corazón de la tierra tres días y tres noches.","Mateo 12:40"],
+  c:"La mejor prueba de que la Biblia sí lee sus historias como figuras: Jesús mismo convierte a Jonás en señal de su resurrección. Si alguien dice \"esto es inventado\", este es el texto.",
+  o:"\"40 días = 2.000 años de aviso\" es C."},
+ {t:"Ezequiel 4: día por año",ref:"Ez 4:4-6; Nm 14:34",p:["40"],s:"A",
+  d:"Ezequiel se acuesta 390 días por Israel y 40 por Judá, y Dios le explica la llave.",
+  v:["cuarenta días: día por año, día por año te lo he dado.","Ezequiel 4:6"],
+  c:"Esta es la llave que sí usamos en las profecías de tiempo: día por año (Ez 4:6; Nm 14:34). Es la base de los 1.260 años y de los 2.300 de Daniel 8:14. Llave bíblica explícita, a diferencia del × 50.",
+  o:"NO usar \"390 × 7 y 40 × 7 × 7 → 2030\" ni \"20 siclos × 1/6 de hin = 120 jubileos\": fija fecha y mezcla unidades.",x:true},
+ {t:"Daniel 9: a la mitad de la semana",ref:"Dn 9:24-27",p:["47"],s:"A",
+  d:"Setenta semanas; a la mitad de la última semana el Mesías hace cesar el sacrificio.",
+  v:["y por otra semana confirmará el pacto con muchos; a la mitad de la semana hará cesar el sacrificio y la ofrenda.","Daniel 9:27"],
+  c:"El Mesías aparece en el centro de la semana: el 4 de 7 hecho profecía. La cronología completa se expone en la Parte 7.",
+  o:"LÍNEA ROJA: el PDF habla de una \"pausa de 2.000 años\" antes de la última media semana. Es la lectura futurista que contradice nuestra exposición de las 70 semanas y del 1844. No decirla.",x:true},
+ {t:"Oseas y Habacuc",ref:"Os 6:2; Hab 3:2; 1 Co 15:4",p:["23","47"],s:"B",
+  d:"\"Nos dará vida después de dos días; en el tercer día nos resucitará\", y \"aviva tu obra en medio de los tiempos\".",
+  v:["Nos dará vida después de dos días; en el tercer día nos resucitará, y viviremos delante de él.","Oseas 6:2"],
+  c:"Oseas 6:2 es el eco más claro del Antiguo Testamento para \"resucitó al tercer día, conforme a las Escrituras\" (1 Co 15:4). \"En medio de los tiempos\" (Hab 3:2) sostiene la idea del Mesías en el centro.",
+  o:"Os 6:2 habla primero de Israel restaurado; leerlo como dos milenios es una segunda lectura (C)."}
+ ]},
+{id:"s6",n:"6",t:"Jesús en los Evangelios",min:"~3 min",q:"¿Jesús mismo cuenta la historia con este patrón?",idea:"Caná, Lázaro, la transfiguración y la ascensión repiten el plan, y Hch 1:11 promete el regreso.",leer:"Jn 11:6 · Hch 1:11",puente:"\"Hasta aquí, patrones. Ahora la pregunta que todos hacen: ¿y las fechas?\"",
+ purpose:"El que cumple el plan lo cuenta otra vez con sus propios hechos.",
+ trans:"\"Todo lo anterior eran sombras. Ahora llega el que las proyecta, y repite los mismos números.\"",
+ cards:[
+ {t:"Las bodas de Caná",ref:"Jn 2:1-11",p:["23","67"],s:"B",
+  d:"Al tercer día hay bodas; seis tinajas de agua se convierten en el mejor vino, guardado para el final.",
+  v:["Todo hombre sirve primero el buen vino, y cuando ya han bebido mucho, entonces el inferior; mas tú has reservado el buen vino hasta ahora.","Juan 2:10"],
+  c:"Juan la llama \"principio de señales\" (Jn 2:11): la primera señal ya tiene la forma del plan. Seis tinajas de la purificación y el vino nuevo al final; bodas que anticipan las del Cordero (Ap 19:9).",
+  o:""},
+ {t:"Los samaritanos y el oficial",ref:"Jn 4:40, 52",p:["23","67"],s:"C",
+  d:"Jesús se queda dos días con los samaritanos; después la fiebre deja al hijo del oficial \"a las siete\".",
+  v:["Ayer a las siete le dejó la fiebre.","Juan 4:52"],
+  c:"Dos días entre los no judíos, como dos milenios de evangelio a las naciones, y sanidad a la hora séptima.",
+  o:"Lectura alegórica: sirve como ilustración."},
+ {t:"Lázaro: la demora con propósito",ref:"Jn 11:4, 6, 43-44; 2 Pe 3:9",p:["23"],s:"B",
+  d:"Al saber que está enfermo, Jesús se queda dos días más; luego va y lo resucita: \"Desatadle, y dejadle ir\".",
+  v:["Cuando oyó, pues, que estaba enfermo, se quedó dos días más en el lugar donde estaba.","Juan 11:6"],
+  c:"La demora fue \"para la gloria de Dios\" (Jn 11:4): tardar no es abandonar. Es la misma respuesta de 2 Pe 3:9: \"El Señor no retarda su promesa\".",
+  o:"Lázaro llevaba cuatro días en el sepulcro (Jn 11:17): no confundir los números."},
+ {t:"El buen samaritano: dos denarios",ref:"Lc 10:35; Mt 20:2",p:["23"],s:"C",
+  d:"Deja dos denarios al mesonero y promete: \"yo te lo pagaré cuando regrese\".",
+  v:["sacó dos denarios, y los dio al mesonero, y le dijo: Cuídamele; y todo lo que gastes de más, yo te lo pagaré cuando regrese.","Lucas 10:35"],
+  c:"Un denario era el jornal de un día (Mt 20:2): dos denarios, dos días de cuidado, y la promesa del regreso.",
+  o:"Es alegoría (C). La parábola responde \"¿quién es mi prójimo?\" (Lc 10:29, 36-37)."},
+ {t:"La transfiguración",ref:"Mt 17:1-9; Lc 9:28; 2 Pe 1:16-18",p:["67","8"],s:"B",
+  d:"\"Seis días después\" muestra su gloria a tres discípulos: un anticipo del reino.",
+  v:["Seis días después, Jesús tomó a Pedro, a Jacobo y a Juan su hermano, y los llevó aparte a un monte alto","Mateo 17:1"],
+  c:"Pedro la usa como prueba de \"la venida de nuestro Señor Jesucristo\" (2 Pe 1:16-18): fue un adelanto de la segunda venida en gloria.",
+  o:"Lucas dice \"como ocho días después\" (Lc 9:28). Decirlo: se explica por cuenta inclusiva."},
+ {t:"Los cuatro mil",ref:"Mt 15:32-38",p:["23","67"],s:"C",
+  d:"Tras tres días con la multitud, siete panes alimentan a 4.000 y sobran siete canastas.",
+  v:["porque ya hace tres días que están conmigo, y no tienen qué comer","Mateo 15:32"],
+  c:"Al tercer día, provisión completa (siete y siete).",
+  o:"\"4.000 = el año 4.000\" es C."},
+ {t:"Lucas 4: dónde se detiene Jesús",ref:"Lc 4:16-21; Is 61:2",p:["50"],s:"A",
+  d:"Jesús lee Isaías 61 y se detiene en \"el año agradable del Señor\", sin leer \"el día de venganza\".",
+  v:["A predicar el año agradable del Señor. Y enrollando el libro, lo dio al ministro, y se sentó","Lucas 4:19-20"],
+  c:"Es un hecho del texto: Isaías 61:2 sigue con \"el día de venganza del Dios nuestro\", y Jesús lo deja sin leer. La primera venida proclama gracia; el juicio queda para la segunda. Entre ambas frases cabe toda la era de la Iglesia.",
+  o:"\"2.000 años entre una frase y otra\" es interpretación."},
+ {t:"Getsemaní: dos veces dormidos",ref:"Mt 26:40-46",p:["23"],s:"C",
+  d:"Dos veces encuentra dormidos a los discípulos; a la tercera: \"Dormid ya, y descansad... Levantaos, vamos\".",
+  v:["Dormid ya, y descansad. He aquí ha llegado la hora","Mateo 26:45"],
+  c:"Dos vigilias de sueño y, a la tercera, la hora llega.",
+  o:"Ilustración (C). La lección del texto es velar y orar (Mt 26:41)."},
+ {t:"Ayuno, ascensión y promesa",ref:"Mt 4:2; Hch 1:3, 9-11",p:["40"],s:"A",
+  d:"Ayuna 40 días; resucitado, se aparece 40 días y sube en una nube: \"así vendrá como le habéis visto ir\".",
+  v:["este mismo Jesús, que ha sido tomado de vosotros al cielo, así vendrá como le habéis visto ir al cielo.","Hechos 1:11"],
+  c:"El ancla doctrinal del episodio: el plan termina con su regreso visible y personal, no con una fecha. Y en el mismo capítulo: \"No os toca a vosotros saber los tiempos\" (Hch 1:7).",
+  o:"\"40 = 2.000 años de espera\" es C."}
+ ]},
+{id:"p7",n:"7",t:"La primera venida y Daniel 9",min:"~3 min",q:"Si hay un plan, ¿la Biblia fecha alguna vez la venida del Mesías?",idea:"Sí: Daniel 9 es la profecía que fecha la primera venida. La serie la cuenta a su manera; nosotros la leemos como setenta semanas continuas.",leer:"Dn 9:25-27",puente:"\"Si Daniel fechó la primera venida, ¿se puede fechar la segunda? Eso es lo que proponen los videos.\"",
+ purpose:"Pasar de los patrones a las fechas: lo que propone la serie Messiah 2030 y lo que dice el texto de Daniel 9.",
+ trans:"\"Hasta aquí hemos visto patrones. Ahora, las fechas.\"",
+ cards:[
+ {t:"La primera venida según la serie Messiah 2030",ref:"Talmud, Yoma 39b",p:["40"],s:"C",
+  d:"La serie propone que Jesús nació en Tabernáculos del 5 a.C., fue ungido en el Día de la Expiación del 26 y murió en la Pascua del 30.",
+  v:null,
+  c:"El año 30 lo apoyan en el Talmud (Yoma 39b): en los cuarenta años antes de la destrucción del templo (70 d.C.), la cinta escarlata del Día de la Expiación ya no se volvía blanca y la lámpara occidental de la menorá no ardía. 70 − 40 = 30.",
+  o:"Yoma habla de la lámpara occidental, no de \"la principal\". Las fechas del nacimiento y de la unción en fiestas son propuestas de la serie, no datos del texto. Exponerlo como \"según la serie\"."},
+ {t:"Daniel 9: la profecía que fecha al Mesías",ref:"Dn 9:24-27; Esd 7:7-9",p:["47"],s:"A",
+  d:"Setenta semanas de años: desde la orden de restaurar Jerusalén hasta el Mesías Príncipe pasan 69 semanas (483 años), y a la mitad de la última se quita la vida al Mesías.",
+  v:["Y después de las sesenta y dos semanas se quitará la vida al Mesías, mas no por sí","Daniel 9:26"],
+  c:"Es la profecía del Antiguo Testamento que pone año a la venida del Mesías, con la llave día por año. Nuestra cuenta: decreto de Artajerjes en el 457 a.C. (Esd 7) → 27 d.C., bautismo → 31 d.C., la cruz a la mitad de la semana → 34 d.C., fin de las setenta.",
+  o:"La serie cuenta desde el 458 y llega al 26 y al 30. La diferencia está en cómo se cuenta el séptimo año de Artajerjes (Esd 7:7-9). Decir las dos cuentas; la nuestra es la de 457."},
+ {t:"La \"pausa de dos mil años\"",ref:"Dn 9:24; Lc 4:19-20",p:[],s:"X",
+  d:"La serie separa la última media semana de Daniel y la deja para el futuro, después de una pausa de dos mil años.",
+  v:["Setenta semanas están determinadas sobre tu pueblo y sobre tu santa ciudad","Daniel 9:24"],
+  c:"Se apoyan en Lucas 4: Jesús se detiene antes de \"el día de venganza\". Ese hecho es real (Parte 6), pero no dice nada sobre partir la semana de Daniel.",
+  o:"Las setenta semanas están \"determinadas\" como una unidad. Nuestra exposición de las 70 semanas y del 1844 depende de que sean continuas. Presentar la pausa como lectura de la serie, no como nuestra."}
+ ]},
+{id:"p8",n:"8",t:"La fecha 2030 y las objeciones",min:"~2 min",q:"Entonces, ¿se puede calcular el regreso?",idea:"La cuenta de 2030 existe y hay que conocerla, pero Jesús cerró la puerta a fijar fechas, y cada pieza de la cuenta depende de una elección discutible.",leer:"Mt 24:36 · Hch 1:7",puente:"\"Si no tenemos la fecha, ¿qué nos queda? Nos queda la forma de la historia. Recapitulemos.\"",
+ purpose:"Exponer la cuenta de la serie con honestidad y responderla con la Biblia abierta.",
+ trans:"\"Con todo esto, los videos proponen una fecha. Veamos la cuenta, y veamos las objeciones.\"",
+ cards:[
+ {t:"La cuenta de 2030",ref:"Os 6:2; Gn 5:31",p:["23","67"],s:"X",
+  d:"La serie pone la cruz en el 30, que sería el año 4.000 desde la creación; le suma los \"dos días\" de Oseas (dos mil años) y llega a 2030, el año 6.000. Le añade el 777 de Lamec: séptimo milenio, mes séptimo (Trompetas) y día séptimo.",
+  v:null,
+  c:"El dato de calendario se puede verificar: la Fiesta de las Trompetas de 2030 (1 de Tishri) cae en sábado, 28 de septiembre.",
+  o:"Es la tesis de la serie, no la nuestra. Cada pieza depende de una elección: el año de la cruz (30, 31 o 33), el texto (masorético o Septuaginta) y leer Os 6:2 como milenios."},
+ {t:"Del día y la hora nadie sabe",ref:"Mt 24:36; Hch 1:7, 11",p:[],s:"A",
+  d:"Jesús cerró la puerta a fijar la fecha de su venida.",
+  v:["Pero del día y la hora nadie sabe, ni aun los ángeles de los cielos, sino sólo mi Padre.","Mateo 24:36"],
+  c:"Antes de subir les dice: \"No os toca a vosotros saber los tiempos o las sazones\" (Hch 1:7). El mismo capítulo que promete \"así vendrá\" (1:11) nos dice que la fecha no nos toca.",
+  o:""},
+ {t:"La cuenta cambia con el texto",ref:"Gn 5; Gn 11",p:["llave"],s:"B",
+  d:"Con la cruz en el 33, la misma cuenta da 2033. Con la cronología de la Septuaginta, la creación cae hacia el 5500 a.C. y el año 6.000 ya habría pasado.",
+  v:null,
+  c:"Por eso el estudio sirve para ver la forma del plan, no para sacar su calendario.",
+  o:""},
+ {t:"Fechas que fallaron, y por qué 1844 es otro caso",ref:"Dn 8:14; Ez 4:6",p:[],s:"B",
+  d:"Con cálculos parecidos se fijaron fechas que no se cumplieron, como 1988 (el libro de Edgar Whisenant, 88 razones).",
+  v:["Y él dijo: Hasta dos mil trescientas tardes y mañanas; luego el santuario será purificado.","Daniel 8:14"],
+  c:"1844 no salió de sumar patrones, sino de una profecía de tiempo explícita (Dn 8:14) leída con la llave día por año (Ez 4:6). En nuestra lectura la fecha se cumplió; lo equivocado fue el evento esperado: no la venida, sino la purificación del santuario celestial.",
+  o:"El guion de exposición pone 1844 junto a 1988 como fecha fallida: contradice nuestra propia exposición. Cambiarlo."},
+ {t:"Texto y lectura",ref:"Hch 17:11",p:[],s:"A",
+  d:"Hay que distinguir dos cosas: los hechos y los números, que están en el texto, y la lectura que los convierte en un mapa de milenios, que es interpretación.",
+  v:["Y éstos eran más nobles que los que estaban en Tesalónica, pues recibieron la palabra con toda solicitud, escudriñando cada día las Escrituras para ver si estas cosas eran así.","Hechos 17:11"],
+  c:"Esa honestidad es la que hace creíble lo que sí afirmamos con fuerza: Jonás, Hebreos 4, Daniel 9.",
+  o:""}
+ ]}
+];
+
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+const host=document.getElementById("stations");
+ST.forEach(st=>{
+  const sec=document.createElement("section");sec.id=st.id;
+  let h=`<div class="sec-h"><span class="num">${st.n}</span><h2>${esc(st.t)}</h2><span class="min">${st.min}</span></div>
+  <p class="purpose">${esc(st.purpose)}</p>
+  <div class="trans"><b>Transición de entrada</b>${esc(st.trans)}</div><div class="grid">`;
+  st.cards.forEach(c=>{
+    const s=c.x?"X":c.s;
+    const chips=c.p.map(k=>`<span class="chip ${P[k][0]}">${P[k][1]}</span>`).join("");
+    const badges=`<span class="badge b-${c.s}">${S[c.s]}</span>${c.x?'<span class="badge b-X" style="margin-left:4px">tiene un No afirmar</span>':""}`;
+    h+=`<article class="card" data-s="${c.s}${c.x?" X":""}" data-q="${esc((c.t+" "+c.ref+" "+c.d).toLowerCase())}">
+      <div class="c-head"><div><h3>${esc(c.t)}</h3><div class="ref">${esc(c.ref)}</div></div><div style="margin-left:auto;text-align:right">${badges}</div></div>
+      ${chips?`<div class="chips">${chips}</div>`:""}
+      <div class="row"><span class="lbl l-d">Lo que decimos</span>${esc(c.d)}</div>
+      ${c.v?`<div class="row"><span class="lbl l-v">El texto</span><p class="verse">"${esc(c.v[0])}" <cite>${esc(c.v[1])}</cite></p></div>`:""}
+      <div class="row"><span class="lbl l-c">La conexión</span>${esc(c.c)}</div>
+      ${c.o?`<div class="row o"><span class="lbl l-o">Cuidado</span>${esc(c.o)}</div>`:""}
+    </article>`;
+  });
+  h+="</div>";
+  if(st.idea)h+=`<div class="two" style="margin-top:14px"><div class="trans" style="margin:0"><b>Idea que debe quedar</b>${esc(st.idea)}<br><span style="color:var(--gris);font-size:13px">Leer en voz alta: ${esc(st.leer)}</span></div><div class="trans" style="margin:0;border-color:var(--p-8);background:rgba(108,197,184,.07)"><b style="color:var(--p-8)">Puente a la siguiente</b>${esc(st.puente)}</div></div>`;
+  sec.innerHTML=h;host.appendChild(sec);
+});
+
+const SP=[{n:"Gancho",q:"Joás: ¿un rey escondido seis años?",idea:"Planta la imagen que vuelve en la conclusión.",leer:"2 R 11:3",puente:"...y hoy vamos a ver que la Biblia cuenta esa historia muchas veces."},
+{n:"Intro",q:"¿Por qué Dios, que no se cansa, descansó el séptimo día?",idea:"Muchos judíos y cristianos leyeron esa semana como el plano de la historia. Hoy no defendemos una fecha: recorremos las historias y las juzgamos con la Biblia abierta.",leer:"Is 40:28",puente:"Para leer ese plano necesitamos dos llaves."}].concat(ST).concat([{n:"Conclusión",id:"s7",q:"¿Qué nos queda?",idea:"Una sola historia: el Rey vino en medio de los tiempos, hoy ministra en el santuario celestial y volverá a reinar. Velar y estar preparados.",leer:"Heb 4:9",puente:"Abrir preguntas."}]);
+const sp=document.getElementById("spine");
+SP.forEach(x=>{const tr=document.createElement("tr");
+  const lbl=x.id?`<a href="#${x.id}">${x.n}${x.t?" · "+esc(x.t):""}</a>`:x.n;
+  tr.innerHTML=`<td style="white-space:nowrap"><b>${lbl}</b></td><td>${esc(x.q)}</td><td>${esc(x.idea)}</td><td style="white-space:nowrap">${esc(x.leer)}</td><td>${esc(x.puente)}</td>`;sp.appendChild(tr);});
+let fs="all";
+function apply(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  document.querySelectorAll(".card").forEach(el=>{
+    const okS=fs==="all"||el.dataset.s.split(" ").includes(fs);
+    const okQ=!q||el.dataset.q.includes(q)||el.textContent.toLowerCase().includes(q);
+    el.classList.toggle("hide",!(okS&&okQ));
+  });
+}
+document.querySelectorAll(".fbtn").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".fbtn").forEach(x=>x.classList.remove("on"));b.classList.add("on");fs=b.dataset.s;apply();
+});
+document.getElementById("q").oninput=apply;
+</script>
+</body>
+</html>
